@@ -35,6 +35,8 @@ const S = { codigo: 0, associado: 1, placa: 3, data: 4, franquia: 6, representan
 // em vez de 3.
 const ALIAS_REPRESENTANTE_PPM = {
   'S H LONGUINI SERVICOS LTDA': 'Sandro Heitor Longuini',
+  // 11/12/2026 (Talita): o PPM registra as cotações no nome da pessoa; na BASE ela aparece pela PJ.
+  'LEILA MIYUKI ITO': 'L M Ito Ltda - Leila Miyuki Ito',
 };
 
 // índices das colunas do BASE resolvidos por nome (não por posição fixa) — o Siprov já
