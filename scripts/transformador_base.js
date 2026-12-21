@@ -236,7 +236,16 @@ module.exports = function build(xlsxPath, ateISO, sinais) {
     if (canonPorNorm.has(k)) return canonPorNorm.get(k);
     const cands = [...canonPorNorm.keys()].filter(c => c !== k && c.length >= 12 && k.length >= 12
       && (c.startsWith(k) || k.startsWith(c)));
-    return cands.length === 1 ? canonPorNorm.get(cands[0]) : titleCase(raw);
+    if (cands.length === 1) return canonPorNorm.get(cands[0]);
+    // 21/12/2026: PPM/plataforma grava "LEONARDO VIEIRA" e a BASE "Leonardo Vinicius Vieira" — sem isso a placa
+    // achada pela cotação abria uma linha duplicada no painel. Casa por 1º + último nome, só se for único.
+    const tk = k.split(' ');
+    if (tk.length >= 2) {
+      const fl = [...canonPorNorm.keys()].filter(c => { const t = c.split(' ');
+        return t.length > tk.length && t[0] === tk[0] && t[t.length - 1] === tk[tk.length - 1]; });
+      if (fl.length === 1) return canonPorNorm.get(fl[0]);
+    }
+    return titleCase(raw);
   }
 
   const regs = [];
